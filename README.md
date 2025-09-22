@@ -1,158 +1,123 @@
 # 📊 Frameworks Assignment – CORD-19 Data Explorer
 
-## 📖 Overview
-This project is part of the **Python Frameworks Assignment**. It explores the **CORD-19 metadata dataset**, focusing on COVID-19 research papers. The project demonstrates a beginner-friendly data science workflow:
+## Overview
+This project explores the CORD-19 metadata dataset (~40k sample) focusing on COVID-19 research papers. It demonstrates basic Python data analysis, visualization, and a Streamlit interactive app.
 
-1. **Data Loading & Exploration** – using pandas to inspect the dataset.  
-2. **Data Cleaning & Preparation** – handling missing values, converting dates, and creating helper features.  
-3. **Analysis & Visualization** – generating counts, charts, and a word cloud.  
-4. **Streamlit App** – building a simple interactive app to explore findings.  
-5. **Reflection & Documentation** – summarizing insights and challenges.  
-
----
-
-## 🎯 Learning Objectives
-By completing this project, you will:
-- Practice loading and exploring a real-world dataset.  
-- Learn basic **data cleaning** techniques.  
-- Create meaningful **visualizations** with Matplotlib/Seaborn.  
-- Build an **interactive Streamlit application**.  
-- Present findings in a simple and accessible way.  
-
----
-
-## 📂 Project Structure
+## 📁 Project Structure
 Frameworks_Assignment/
-│── analysis.ipynb # Jupyter Notebook
-│
-│── app.py # Streamlit app
-│
-│── metadata_clean_sample.csv # Sample CSV
-│
-│── plots/
-│     ├── publications_by_year.png
-│     ├── top_journals.png
-│     ├── title_wordcloud.png
-│     └── source_distribution.png
-│
-│── README.md
-│── requirements.txt
+├── notebooks/
+│ └── analysis.ipynb # Jupyter Notebook analysis
+├── app/
+│ └── app.py # Streamlit web application
+├── data/
+│ └── metadata_clean_sample.csv # Sample dataset (40k rows)
+├── plots/ # Generated visualizations
+│ ├── publications_by_year.png
+│ ├── top_journals.png
+│ ├── wordcloud_titles.png
+│ └── source_distribution.png
+├── README.md
+└── requirements.txt
 
-yaml
-Copy code
+text
 
----
+## ⚡ Quick Start
 
-## ⚙️ Installation & Setup
-### 1. Clone the repo
+### 1. Clone & Setup
 ```bash
-git clone https://github.com/<your-username>/Frameworks_Assignment.git
+git clone https://github.com/cj7code/Frameworks_Assignment.git
 cd Frameworks_Assignment
-2. Create a virtual environment (recommended)
-bash
-Copy code
+```
+2. Create Virtual Environment
+```bash
+# Mac/Linux
 python -m venv venv
-source venv/bin/activate   # On Linux/Mac
-venv\Scripts\activate      # On Windows
-3. Install dependencies
-bash
-Copy code
+source venv/bin/activate
+
+# Windows
+python -m venv venv
+venv\Scripts\activate
+```
+3. Install Dependencies
+```bash
 pip install -r requirements.txt
-requirements.txt contains:
-
-nginx
-Copy code
-pandas
-matplotlib
-seaborn
-streamlit
-wordcloud
-nltk
+```
 🚀 Usage
-1. Run the Jupyter Notebook
-bash
-Copy code
+Run Jupyter Notebook
+```bash
 jupyter notebook analysis.ipynb
-Explore data, clean it, and generate visualizations using the 40,000-row sample.
+```
+Launch Streamlit App
+```bash
+streamlit run app/app.py
+```
+# 📊 Key Findings (40,000-Row Sample)
+## 1. Publications Timeline
+2020–2021: Significant research output spike due to COVID-19
 
-2. Run the Streamlit App
-bash
-Copy code
-streamlit run app.py
-Open a browser window to interactively explore:
+2022: Decline but remains higher than pre-pandemic levels
 
-Year slider
+## 2. Top Journals
+BMJ, PLOS ONE, Nature, The Lancet, Journal of Virology
 
-Journal and source filters
+## 3. Common Title Keywords
+COVID-19, SARS-CoV-2, pandemic, coronavirus, infection, patients
 
-Interactive charts
+## 4. Primary Data Sources
+PMC, medRxiv, bioRxiv
 
-Word cloud of paper titles
+# 🛠️ Data Cleaning
+* Missing Value Handling
+* Missing journal: Replaced with "Unknown
+* Missing publish_time: Dropped when year analysis required
+* Missing title/abstract: Replaced with empty string
 
-📊 Findings from the 40,000-Row Sample
-1. Papers by Year
-Low research output before 2019.
+# 💡 Technical Notes
+File Size Considerations
+Sample dataset: 40k rows (manageable for GitHub)
 
-Spike in 2020–2021, reflecting the COVID-19 research surge.
+Full dataset: ~900 MB (excluded due to GitHub size limits)
 
-Publications decline in 2022, but remain higher than pre-pandemic levels.
+## Dependencies
+Core packages include:
 
-Example chart:
+pandas, numpy (data manipulation)
 
-2. Top Journals
-Most frequent publishers in the sample:
+matplotlib, seaborn (visualization)
 
-BMJ
+streamlit (web app)
 
-PLOS ONE
+wordcloud (text analysis)
 
-Nature
+## 🔍 Analysis Features
+Exploratory Analysis
+Temporal trends in publications
 
-The Lancet
+Journal distribution analysis
 
-Journal of Virology
+Title keyword frequency
 
-Example chart:
+Data source contributions
 
-3. Frequent Words in Titles
-Common words highlight research focus:
+Interactive Components
+Streamlit dashboard for dynamic exploration
 
-COVID-19, SARS-CoV-2, pandemic, coronavirus, infection, patients, health
+Filtering capabilities by year/journal/source
 
-Example Word Cloud:
+Visualizations of key metrics
 
-4. Sources of Papers
-Major sources: PMC, medRxiv, bioRxiv.
+## 📈 Sample Output
 
-Open-access repositories were key for rapid dissemination.
+### Publication Trends Over Time
+![Publications by Year](plots/publications_by_year.png)
 
-Example chart:
+### Top Journals Analysis
+![Top Journals](plots/top_journals.png)
 
-✅ Reflection
-Using a 40,000-row sample made analysis faster and allowed GitHub hosting.
+### Title Word Cloud
+![Word Cloud](plots/title_wordcloud.png)
 
-Trends mirror the full dataset: rapid research response in 2020, leading journals and repositories dominated publications.
+### Data Source Distribution
+![Source Distribution](plots/source_distribution.png)
 
-Exact counts differ from the full dataset, but overall insights are preserved.
-
-🧹 Handling Missing Data
-Missing journal → replaced with "Unknown".
-
-Missing publish_time → dropped when year is required.
-
-Other missing text (title, abstract) → replaced with empty string.
-
-📬 Submission
-GitHub Repository: Frameworks_Assignment
-
-Contains: Notebook, Streamlit app, cleaned sample CSV, plots, README, and requirements.
-
-⚠️ Notes
-The full dataset (~900MB) is not included due to GitHub limits.
-
-The 40,000-row sample CSV (metadata_clean_sample.csv) is used for demonstration.
-
-To run the full pipeline, download metadata.csv from Kaggle.
-
----
-2025
+Note: This project uses a representative sample of the full CORD-19 dataset for demonstration purposes while maintaining GitHub repository size limits.
