@@ -5,17 +5,14 @@ This project explores the CORD-19 metadata dataset (~40k sample) focusing on COV
 
 ## 📁 Project Structure
 Frameworks_Assignment/
-├── notebooks/
-│ └── analysis.ipynb # Jupyter Notebook analysis
-├── app/
-│ └── app.py # Streamlit web application
-├── data/
-│ └── metadata_clean_sample.csv # Sample dataset (40k rows)
+├── analysis.ipynb # Jupyter Notebook analysis
+├── app.py # Streamlit web application
+├── metadata_clean_sample.csv # Sample dataset (40k rows)
 ├── plots/ # Generated visualizations
-│ ├── publications_by_year.png
-│ ├── top_journals.png
-│ ├── wordcloud_titles.png
-│ └── source_distribution.png
+│      ├── publications_by_year.png
+│      ├── top_journals.png
+│      ├── title_wordcloud.png
+│      └── source_distribution.png
 ├── README.md
 └── requirements.txt
 
@@ -79,32 +76,32 @@ Sample dataset: 40k rows (manageable for GitHub)
 Full dataset: ~900 MB (excluded due to GitHub size limits)
 
 ## Dependencies
-Core packages include:
+### Core packages include:
 
-pandas, numpy (data manipulation)
+* pandas, numpy (data manipulation)
 
-matplotlib, seaborn (visualization)
+* matplotlib, seaborn (visualization)
 
-streamlit (web app)
+* streamlit (web app)
 
-wordcloud (text analysis)
+* wordcloud (text analysis)
 
 ## 🔍 Analysis Features
-Exploratory Analysis
-Temporal trends in publications
+* Exploratory Analysis
+* Temporal trends in publications
 
-Journal distribution analysis
+* Journal distribution analysis
 
-Title keyword frequency
+* Title keyword frequency
 
-Data source contributions
+* Data source contributions
 
-Interactive Components
-Streamlit dashboard for dynamic exploration
+## Interactive Components
+* Streamlit dashboard for dynamic exploration
 
-Filtering capabilities by year/journal/source
+* Filtering capabilities by year/journal/source
 
-Visualizations of key metrics
+* Visualizations of key metrics
 
 ## 📈 Sample Output
 
