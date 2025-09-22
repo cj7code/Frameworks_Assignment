@@ -4,6 +4,7 @@
 This project explores the CORD-19 metadata dataset (~40k sample) focusing on COVID-19 research papers. It demonstrates basic Python data analysis, visualization, and a Streamlit interactive app.
 
 ## 📁 Project Structure
+```
 Frameworks_Assignment/
 ├── analysis.ipynb # Jupyter Notebook analysis
 ├── app.py # Streamlit web application
@@ -15,8 +16,7 @@ Frameworks_Assignment/
 │      └── source_distribution.png
 ├── README.md
 └── requirements.txt
-
-text
+```
 
 ## ⚡ Quick Start
 
